@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FileShare</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="card">
+    <h1>FileShare</h1>
+    <p class="subtitle">코드 한 번으로 파일 주고받기</p>
+
+    <nav class="tabs" role="tablist">
+      <button id="tab-send" class="tab active" role="tab" aria-selected="true">보내기</button>
+      <button id="tab-receive" class="tab" role="tab" aria-selected="false">받기</button>
+    </nav>
+
+    <!-- ── 보내기 ─────────────────────────────── -->
+    <section id="panel-send" class="panel">
+      <div id="send-pick">
+        <label id="dropzone" for="file-input">
+          <input id="file-input" type="file" multiple hidden>
+          <span class="drop-icon">📁</span>
+          <span>파일을 끌어다 놓거나 <u>클릭해서 선택</u></span>
+          <span class="hint">남은 용량 안에서 자유롭게 · 1시간 뒤 자동 삭제</span>
+        </label>
+        <div id="usage" class="usage" hidden>
+          <div class="bar usage-bar"><div id="usage-fill" class="bar-fill"></div></div>
+          <p id="usage-label" class="hint"></p>
+        </div>
+        <ul id="file-list" class="file-list"></ul>
+        <button id="send-btn" class="primary" disabled>보내기</button>
+      </div>
+
+      <div id="send-progress" hidden>
+        <p id="progress-label">업로드 중…</p>
+        <div class="bar"><div id="progress-fill" class="bar-fill"></div></div>
+        <p id="progress-detail" class="hint"></p>
+      </div>
+
+      <div id="send-done" hidden>
+        <p>받는 사람에게 이 코드를 알려주세요</p>
+        <div id="share-code" class="share-code"></div>
+        <button id="copy-btn" class="ghost">코드 복사</button>
+        <p id="send-expiry" class="hint"></p>
+        <div class="row">
+          <button id="delete-btn" class="ghost danger">공유 종료</button>
+          <button id="new-btn" class="ghost">새 공유</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 받기 ─────────────────────────────── -->
+    <section id="panel-receive" class="panel" hidden>
+      <div id="receive-form">
+        <p>전달받은 6자리 코드를 입력하세요</p>
+        <div class="code-row">
+          <input id="code-input" inputmode="numeric" autocomplete="one-time-code"
+                 maxlength="6" pattern="\d*" placeholder="000000">
+          <button id="receive-btn" class="primary">찾기</button>
+        </div>
+      </div>
+      <div id="receive-result" hidden>
+        <ul id="download-list" class="file-list"></ul>
+        <p id="receive-expiry" class="hint"></p>
+        <button id="receive-back" class="ghost">다른 코드 입력</button>
+      </div>
+    </section>
+
+    <p id="toast" class="toast" hidden></p>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
